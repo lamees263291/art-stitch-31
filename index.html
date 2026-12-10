@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b5cf6">
+  <title>غرزة فن | Art Stitch</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+    :root{--purple:#7950c7;--deep:#4c2b80;--pink:#f29ac2;--pale:#fff0f7;--lav:#f2eaff;--ink:#30233d;--muted:#806f8d;--white:#fff;--shadow:0 14px 40px #5b34851a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Cairo',sans-serif;color:var(--ink);background:#fffafd}
+    button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+    .announcement{background:linear-gradient(90deg,var(--deep),var(--purple),#b45c9a);color:white;text-align:center;padding:8px 12px;font-size:13px}
+    header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid #f0e5f7}
+    .nav{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep)}
+    .brand-mark{width:45px;height:45px;border-radius:16px;background:linear-gradient(135deg,#8e62d6,#f29ac2);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 6px 15px #9b65c544}
+    .brand strong{display:block;font-size:19px;line-height:1.2}.brand small{font-size:11px;letter-spacing:2px;color:#a66b9b}
+    .nav-links{display:flex;gap:22px;align-items:center}.nav-links a{color:#65536f;text-decoration:none;font-size:14px;font-weight:700}.nav-links a:hover{color:var(--purple)}
+    .cart-btn,.primary,.secondary{border-radius:14px;padding:10px 17px;font-weight:800;transition:.2s}
+    .cart-btn{background:var(--lav);color:var(--deep);position:relative}.cart-btn:hover,.secondary:hover{transform:translateY(-2px)}
+    .count{display:inline-grid;place-items:center;background:#e879ae;color:#fff;border-radius:50%;width:21px;height:21px;font-size:11px;margin-right:5px}
+    .hero{max-width:1180px;margin:30px auto 0;padding:30px 22px 55px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px}
+    .eyebrow{display:inline-block;background:var(--lav);color:var(--deep);border-radius:30px;padding:7px 14px;font-size:13px;font-weight:800}
+    h1{font-size:clamp(35px,5vw,58px);line-height:1.35;margin:17px 0 12px;color:var(--deep)}
+    h1 span{color:#df79ad}.hero p{color:var(--muted);line-height:2;font-size:16px;max-width:540px}
+    .hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}.primary{background:linear-gradient(120deg,var(--purple),#a65bb5);color:white;box-shadow:0 9px 20px #7950c733}.primary:hover{transform:translateY(-2px);box-shadow:0 13px 24px #7950c744}.secondary{background:white;color:var(--deep);border:1px solid #e9d9f5}
+    .hero-art{min-height:390px;border-radius:35px;background:radial-gradient(circle at 25% 25%,#fff 0 10%,transparent 11%),linear-gradient(145deg,#f1e7ff,#ffe7f2);position:relative;overflow:hidden;display:grid;place-items:center}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#fff8;}.hero-art:before{width:270px;height:270px;top:-100px;right:-70px}.hero-art:after{width:180px;height:180px;bottom:-65px;left:-40px}
+    .hero-art img{width:76%;height:310px;object-fit:cover;border-radius:28px;box-shadow:0 18px 45px #704b7a35;position:relative;z-index:1}
+    .floating{position:absolute;z-index:2;background:#fff;padding:11px 15px;border-radius:16px;box-shadow:var(--shadow);font-size:13px;font-weight:800}.float-one{right:18px;bottom:35px}.float-two{left:18px;top:35px}
+    .section{max-width:1180px;margin:0 auto;padding:45px 22px}.section-head{text-align:center;margin-bottom:25px}.section-head .eyebrow{margin-bottom:8px}.section-head h2{font-size:30px;color:var(--deep);margin:7px 0}.section-head p{color:var(--muted);margin:0}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:white;border:1px solid #f1e6f5;border-radius:20px;padding:22px;text-align:center;box-shadow:var(--shadow)}.feature .emoji{font-size:28px}.feature h3{margin:8px 0 4px;color:var(--deep);font-size:17px}.feature p{margin:0;color:var(--muted);font-size:13px}
+    .shop{background:linear-gradient(180deg,#fffafd,#fbf6ff);padding-top:55px;padding-bottom:65px}
+    .toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:25px 0}.search{flex:1;min-width:210px;position:relative}.search input{width:100%;padding:12px 16px;border:1px solid #eadcf3;border-radius:14px;background:#fff;outline:none}.search input:focus,.field input:focus,.field textarea:focus{border-color:#a47bd8;box-shadow:0 0 0 3px #a47bd822}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}.filter{padding:9px 14px;border-radius:30px;background:white;color:#705b7b;border:1px solid #eadcf3;font-size:13px;font-weight:700}.filter.active{background:var(--deep);color:white;border-color:var(--deep)}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.product{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #f0e5f4;box-shadow:var(--shadow);transition:.25s}.product:hover{transform:translateY(-5px);box-shadow:0 18px 38px #5b348522}
+    .product-photo{height:300px;background:linear-gradient(135deg,#f1e8ff,#ffeaf3);display:grid;place-items:center;position:relative;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:fill}.photo-placeholder{font-size:65px;opacity:.8}.tag{position:absolute;top:12px;right:12px;background:#fff;color:#9a4c87;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800}
+    .product-info{padding:16px}.product-info h3{margin:0 0 5px;color:var(--deep);font-size:17px}.product-info p{font-size:12px;color:var(--muted);margin:0 0 14px;min-height:40px;line-height:1.8}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:14px;color:#4c2b80;font-weight:900;background:linear-gradient(135deg,#f2eaff,#ffeaf3);padding:7px 13px;border-radius:12px;display:inline-block}.add{background:var(--lav);color:var(--deep);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:800}.add:hover{background:#e8d9ff}
+    .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}
+    .about-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:center}.about-art{border-radius:28px;min-height:270px;background:linear-gradient(135deg,#f2e8ff,#ffe7f1);display:grid;place-items:center;font-size:100px}.about-copy h2{font-size:30px;color:var(--deep);margin:0 0 10px}.about-copy p{color:var(--muted);line-height:2}
+    .contact{background:linear-gradient(120deg,#4c2b80,#8953bd 60%,#c36caa);color:white;border-radius:28px;padding:35px;display:flex;align-items:center;justify-content:space-between;gap:20px}.contact h2{margin:0 0 7px}.contact p{margin:0;color:#f5eafa;font-size:14px}.contact .secondary{white-space:nowrap}
+    footer{text-align:center;padding:25px;color:#8a7894;font-size:12px;border-top:1px solid #f0e5f7}
+    .overlay{position:fixed;inset:0;background:#21152d88;z-index:50;display:none;justify-content:flex-end}.overlay.show{display:flex}.drawer{width:min(440px,100%);height:100%;background:#fffafd;padding:22px;overflow:auto;box-shadow:-15px 0 45px #24152d33;animation:slide .25s ease}
+    @keyframes slide{from{transform:translateX(30px);opacity:.5}to{transform:none;opacity:1}}
+    .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee2f2;padding-bottom:12px}.drawer-head h2{color:var(--deep);margin:0}.close{background:var(--lav);color:var(--deep);width:36px;height:36px;border-radius:12px;font-size:20px}
+    .cart-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:16px 0;border-bottom:1px solid #f0e5f4}.cart-item strong{color:var(--deep);font-size:14px}.cart-item small{display:block;color:var(--muted)}.qty{display:flex;align-items:center;gap:9px}.qty button{width:27px;height:27px;border-radius:9px;background:var(--lav);color:var(--deep);font-weight:900}
+    .cart-empty{text-align:center;color:var(--muted);padding:45px 10px}.cart-empty div{font-size:45px}.drawer-actions{margin-top:20px;display:grid;gap:10px}.drawer-actions button{width:100%}
+    .modal-back{position:fixed;inset:0;background:#21152d88;z-index:60;display:none;place-items:center;padding:15px}.modal-back.show{display:grid}.modal{background:#fffafd;border-radius:24px;padding:24px;width:min(480px,100%);max-height:90vh;overflow:auto;box-shadow:var(--shadow)}.modal h2{margin:0 0 6px;color:var(--deep)}.modal>p{color:var(--muted);font-size:13px;margin-top:0}.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:800;color:#604878;margin-bottom:5px}.field input,.field textarea{width:100%;border:1px solid #eadcf3;border-radius:12px;padding:11px;background:white;outline:none}.field textarea{min-height:75px;resize:vertical}.modal-actions{display:flex;gap:9px;margin-top:18px}.modal-actions button{flex:1}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#3e2858;color:white;padding:11px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:90;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.nav-links{display:none}.hero{grid-template-columns:1fr;padding-top:25px}.hero-art{min-height:300px}.hero-art img{height:240px}.products{grid-template-columns:repeat(2,1fr)}.about-wrap{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}}
+    @media(max-width:520px){.products{grid-template-columns:1fr 1fr;gap:11px}.product-photo{height:155px}.product-info{padding:11px}.product-info h3{font-size:14px}.product-info p{font-size:11px;min-height:54px}.add{padding:8px;font-size:11px}.price{font-size:11px}.features{grid-template-columns:1fr}.section{padding:35px 16px}.hero{padding-left:16px;padding-right:16px}.hero-art{min-height:250px}.hero-art img{height:195px}.toolbar{margin:18px 0}.filters{width:100%}.filter{font-size:11px;padding:8px 10px}}
+    @media (max-width: 768px) {
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .brand span:last-child {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  /* منع انقسام الكلمات لسطرين */
+  .brand strong,
+  .brand small,
+  .cart-btn {
+    white-space: nowrap;
+  }
+
+  .brand strong {
+    font-size: 16px;
+  }
+
+  .brand small {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .cart-btn {
+    font-size: 13px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="announcement">كل قطعة تُصنع بحب وغرزة وراء غرزة  ღ </div>
+  <header>
+    <nav class="nav">
+<a class="brand" href="#home"><span class="brand-mark" style="overflow:hidden"><img src="https://kwhlvxexeirbmpmzrpbx.supabase.co/storage/v1/object/public/artstitsh/asdf1234.jpeg" style="width:100%;height:100%;object-fit:cover"></span><span><strong>غرزة فن</strong><small>ART STITCH</small></span></a>
+      <div class="nav-links"><a href="#home">الرئيسية</a><a href="#shop">منتجاتنا</a><a href="#about">عن غرزة فن</a><a href="#contact">تواصلي معنا</a></div>
+      <button class="cart-btn" id="openCart">سلة الطلبات <span class="count" id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <span class="eyebrow"> تفاصيل صغيرة تصنع فرقاً كبيراً ✧</span>
+        <h1>مصنوع بحب،<br><span>ومنسوج بذوقك</span></h1>
+        <p>أهلاً بكِ في غرزة فن! اكتشفي قطع كروشيه يدوية مميزة، صُنعت بعناية لتضيف لمسة لطيفة وخاصة إلى يومك.</p>
+        <div class="hero-actions"><a class="primary" href="#shop" style="text-decoration:none">تصفحي المنتجات</a><a class="secondary" href="#about" style="text-decoration:none">لمحة عن المشروع</a></div>
+      </div>
+      <div class="hero-art">
+        <span class="floating float-two">صُنع يدوياً ♡</span>
+        <img src="https://kwhlvxexeirbmpmzrpbx.supabase.co/storage/v1/object/public/artstitsh/sd21scee.jfif" alt="أعمال يدوية وكروشيه" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span style=&quot;font-size:100px;z-index:2&quot;>🌷🧶</span>')">
+        <span class="floating float-one">غرزة فن  | Art Stitch</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="features">
+        <article class="feature"><div class="emoji">🧵</div><h3>صناعة يدوية</h3><p>كل قطعة تُنفذ بعناية واهتمام بالتفاصيل.</p></article>
+        <article class="feature"><div class="emoji">🌸</div><h3>تصاميم لطيفة</h3><p>قطع مميزة تضيف لمستك الخاصة.</p></article>
+        <article class="feature"><div class="emoji">🎁</div><h3>هدايا مميزة</h3><p>اختاري قطعة جميلة لكِ أو لمن تحبين.</p></article>
+      </div>
+    </section>
+
+    <section class="shop" id="shop">
+      <div class="section">
+        <div class="section-head"><span class="eyebrow">تسوقي بحب</span><h2>منتجاتنا</h2><p>اختاري القطعة التي تشبه ذوقك ♥</p></div>
+        <div class="toolbar">
+          <div class="search"><input id="searchInput" type="search" placeholder="ابحثي عن منتج..."></div>
+          <div class="filters" id="filters">
+            <button class="filter active" data-category="الكل">الكل</button>
+            <button class="filter" data-category="إكسسوارات">إكسسوارات</button>
+            <button class="filter" data-category="حقائب">حقائب</button>
+            <button class="filter" data-category="هدايا وديكور">هدايا وديكور</button>
+            <button class="filter" data-category="دمى">دمى</button>
+            <button class="filter" data-category="لوازم مدرسية">لوازم مدرسية</button>
+            <button class="filter" data-category="ورد">ورد</button>
+
+          </div>
+        </div>
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="about-wrap">
+        <div class="about-art"> <img src="https://kwhlvxexeirbmpmzrpbx.supabase.co/storage/v1/object/public/artstitsh/qwerd432.jfif" alt="غرزة فن" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px;"></div>
+        <div class="about-copy"><span class="eyebrow">لمحة عن المشروع</span><h2>كل غرزة لها حكاية</h2><p>غرزة فن مساحة نشارككِ فيها حب الأعمال اليدوية والكروشيه. نؤمن أن الجمال يكمن في التفاصيل، وأن القطعة المصنوعة يدوياً تحمل معها وقتاً واهتماماً ولمسة خاصة.</p><p>تصفحي المنتجات، اختاري ما يعجبكِ، وأرسلي طلبكِ بسهولة من خلال المتجر.</p><a class="primary" href="#shop" style="display:inline-block;text-decoration:none">اكتشفي المنتجات</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact"><div><h2>عندكِ استفسار أو فكرة خاصة؟ 🖂</h2><p>تواصلي معنا لنسعد بمساعدتكِ في اختيار قطعتك.</p></div><a class="secondary" href="https://www.instagram.com/artstitch31/" target="_blank" rel="noopener" style="text-decoration:none">تابعينا على إنستغرام</a></div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> غرزة فن – Art Stitch · صُنع بحب ♡</footer>
+
+  <div class="overlay" id="cartOverlay">
+    <aside class="drawer">
+      <div class="drawer-head"><h2>سلة طلباتكِ 🛒</h2><button class="close" id="closeCart" aria-label="إغلاق">×</button></div>
+      <div id="cartItems"></div>
+      <div class="drawer-actions"><button class="primary" id="checkoutBtn">إرسال الطلب</button><button class="secondary" id="continueBtn">متابعة التسوق</button></div>
+    </aside>
+  </div>
+
+  <div class="modal-back" id="checkoutModal">
+    <div class="modal">
+      <h2>إتمام الطلب 💗</h2><p>أدخلي بيانات التواصل، ثم أرسلي تفاصيل طلبكِ عبر واتساب.</p>
+      <form id="orderForm">
+        <div class="field"><label for="customerName">الاسم</label><input id="customerName" required placeholder="اسمكِ"></div>
+        <div class="field"><label for="customerPhone">رقم الهاتف</label><input id="customerPhone" required inputmode="tel" placeholder="رقم للتواصل"></div>
+        <div class="field"><label for="customerNotes">ملاحظات (اختياري)</label><textarea id="customerNotes" placeholder="اللون أو المقاس أو أي تفاصيل إضافية..."></textarea></div>
+        <div class="modal-actions"><button class="primary" type="submit">إرسال عبر واتساب</button><button class="secondary" type="button" id="cancelCheckout">إلغاء</button></div>
+      </form>
+      <p style="font-size:11px;margin-top:15px">ملاحظة: أضيفي رقم واتساب المتجر في إعدادات الملف قبل نشره، كما هو موضح في التعليمات.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // عدّلي هذا الرقم إلى رقم واتساب المتجر مع رمز الدولة، دون + أو مسافات (مثال: 97059XXXXXXX)
+    const WHATSAPP_NUMBER = "";
+    
+    // أضيفي أسعار وصور منتجاتكِ هنا (غيّري رقم price لكل منتج)
+    const productsData = [
+      {id:1,name:"طوق شعر بالورود",category:"إكسسوارات",price:25,description:"طوق لطيف بتفاصيل زهرية مصنوعة يدوياً.",emoji:"🌸",image:""},
+      {id:2,name:"دمية كروشيه",category:"دمى",price:60,description:"دمية ناعمة بتصميم محبب، مناسبة كهدية.",emoji:"🧸",image:""},
+      {id:3,name:"حقيبة دوار الشمس",category:"حقائب",price:85,description:"حقيبة مميزة بلمسة زهرية جميلة.",emoji:"🌻",image:""},
+      {id:4,name:"فاصل كتاب",category:"إكسسوارات",price:15,description:"رفيق لطيف لكتبكِ وقراءتكِ اليومية.",emoji:"📖",image:""},
+      {id:5,name:"قاعدة كوب قلب",category:"هدايا وديكور",price:20,description:"تفصيلة صغيرة تضيف جمالاً لطاولتكِ.",emoji:"💗",image:""},
+      {id:6,name:"غطاء سماعات",category:"إكسسوارات",price:25,description:"حماية لطيفة بتصميم كروشيه مميز.",emoji:"🎧",image:""},
+      {id:7,name:"بروش زهرة",category:"إكسسوارات",price:15,description:"إضافة ناعمة للملابس والحقائب.",emoji:"🌷",image:""},
+      {id:8,name:"ميدالية كروشيه",category:"هدايا وديكور",price:20,description:"هدية صغيرة مصنوعة بعناية وحب.",emoji:"🪻",image:""},
+      {id:9,name:"باقة ورود كروشيه",category:"هدايا وديكور",price:70,description:"ورود تدوم طويلاً وتبقى ذكرى جميلة.",emoji:"💐",image:""}
+    ];
+    let cart = JSON.parse(localStorage.getItem("artStitchCart") || "[]");
+    let activeCategory = "الكل";
+    const $ = s => document.querySelector(s);
+    const money = n => `${n} ₪`;
+    function saveCart(){localStorage.setItem("artStitchCart",JSON.stringify(cart));renderCart();updateCount()}
+    function updateCount(){$("#cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0)}
+    function renderProducts(){
+      const q=$("#searchInput").value.trim().toLowerCase();
+      const list=productsData.filter(p=>(activeCategory==="الكل"||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.description}`).toLowerCase().includes(q));
+      $("#products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-photo">${p.image?`<img src="${p.image}" alt="${p.name}" onerror="this.remove()">`:`<span class="photo-placeholder">${p.emoji}</span>`}<span class="tag">${p.category}</span></div><div class="product-info"><h3>${p.name}</h3><p>${p.description}</p><div class="product-bottom"><span class="price">${p.price ? money(p.price) : "السعر عند الطلب"}</span><button class="add" onclick="addToCart(${p.id})">أضيفي للسلة +</button></div></div></article>`).join(""):'<div class="empty">لم نعثر على منتجات مطابقة لبحثكِ •︵•</div>';
+    }
+    function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});saveCart();toast("أُضيف المنتج إلى سلتكِ 💗")}
+    function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);saveCart()}
+    function renderCart(){
+      const el=$("#cartItems");
+      if(!cart.length){el.innerHTML='<div class="cart-empty"><div>🛒</div><p>سلتكِ فارغة حالياً</p><small>أضيفي بعض القطع التي أعجبتكِ!</small></div>';$("#checkoutBtn").disabled=true;$("#checkoutBtn").style.opacity=".5";return}
+      $("#checkoutBtn").disabled=false;$("#checkoutBtn").style.opacity="1";
+      el.innerHTML=cart.map(item=>{const p=productsData.find(x=>x.id===item.id);return `<div class="cart-item"><div><strong>${p.name}</strong><small>${p.price ? money(p.price * item.qty) : "السعر يحدد عند تأكيد الطلب"}</small></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${item.qty}</b><button onclick="changeQty(${p.id},1)">+</button></div></div>`}).join("");
+    }
+    function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+    function openCart(){$("#cartOverlay").classList.add("show")}
+    function closeCart(){$("#cartOverlay").classList.remove("show")}
+    $("#filters").addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
+    $("#searchInput").addEventListener("input",renderProducts);
+    $("#openCart").addEventListener("click",openCart);$("#closeCart").addEventListener("click",closeCart);$("#continueBtn").addEventListener("click",closeCart);
+    $("#cartOverlay").addEventListener("click",e=>{if(e.target===$("#cartOverlay"))closeCart()});
+    $("#checkoutBtn").addEventListener("click",()=>{if(cart.length){$("#checkoutModal").classList.add("show")}});
+    $("#cancelCheckout").addEventListener("click",()=>$("#checkoutModal").classList.remove("show"));
+    $("#checkoutModal").addEventListener("click",e=>{if(e.target===$("#checkoutModal"))$("#checkoutModal").classList.remove("show")});
+    $("#orderForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      if(!WHATSAPP_NUMBER){toast("أضيفي رقم واتساب المتجر في إعدادات الملف أولاً");return}
+      const name=$("#customerName").value.trim(),phone=$("#customerPhone").value.trim(),notes=$("#customerNotes").value.trim();
+      let total = 0;
+      const lines=cart.map(item=>{
+        const p=productsData.find(x=>x.id===item.id);
+        const sub = (p.price || 0) * item.qty;
+        total += sub;
+        return `• ${p.name} — الكمية: ${item.qty} (${money(sub)})`;
+      }).join("\n");
+      const message=`مرحباً غرزة فن 💗\nأرغب بإرسال طلب:\n${lines}\n\nالمجموع التقريبي: ${money(total)}\nالاسم: ${name}\nرقم التواصل: ${phone}\nملاحظات: ${notes||"لا يوجد"}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
+    });
+    $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();updateCount();
+  </script>
+
+ <script>
+(function () {
+  'use strict';
+  const SUPABASE_URL = 'https://kwhlvxexeirbmpmzrpbx.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_bobxvcvtQHU4kQNSJR2XEg_jTaA1g-V';
+  const SESSION_KEY = 'gf_session';
+  let session = null;
+  try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (_) { session = null; }
+  let isAdmin = false;
+  const $ = (s) => document.querySelector(s);
+  const btnCss = 'background:#fff;color:#4c2b80;border:1px solid #e9d9f5;border-radius:14px;padding:9px 14px;font-weight:800;font-size:13px';
+  const inpCss = 'width:100%;padding:10px;border:1px solid #eadcf3;border-radius:10px;margin-bottom:10px;box-sizing:border-box';
+  const priBtnCss = 'width:100%;padding:11px;border-radius:12px;background:#7950c7;color:#fff;font-weight:800';
+  const openCartBtn = $('#openCart');
+  if (!openCartBtn) return;
+
+  function saveSession() {
+    if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    else localStorage.removeItem(SESSION_KEY);
+  }
+  function notify(message) {
+    const toast = $('#toast');
+    if (toast) { toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2800); }
+    else alert(message);
+  }
+  function element(tag, css, text, attrs = {}) {
+    const node = document.createElement(tag);
+    if (css) node.style.cssText = css;
+    if (text !== undefined && text !== null) node.textContent = text;
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    return node;
+  }
+  async function refreshSession() {
+    if (!session?.refresh_token) return false;
+    const response = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: session.refresh_token })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.access_token) { session = null; saveSession(); return false; }
+    session = data; saveSession(); return true;
+  }
+  async function api(path, options = {}, retry = true) {
+    const headers = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', ...(session?.access_token ? { Authorization: 'Bearer ' + session.access_token } : {}), ...(options.headers || {}) };
+    const response = await fetch(SUPABASE_URL + path, { ...options, headers });
+    if (response.status === 401 && retry && session?.refresh_token && await refreshSession()) return api(path, options, false);
+    const raw = await response.text();
+    let data = null;
+    try { data = raw ? JSON.parse(raw) : null; } catch (_) { data = raw; }
+    if (!response.ok) throw new Error(data?.message || data?.msg || data?.hint || data?.details || (typeof data === 'string' ? data : 'حدث خطأ في الاتصال'));
+    return data;
+  }
+  const controls = element('div', 'display:flex;gap:8px;align-items:center;flex-wrap:wrap');
+  const adminBtn = element('button', 'display:none;background:#4c2b80;color:#fff;border-radius:14px;padding:9px 14px;font-weight:800;font-size:13px', 'لوحة الإدارة ⚙️');
+  const ordersBtn = element('button', 'display:none;' + btnCss, 'طلباتي 📦');
+  const authBtn = element('button', btnCss, 'تسجيل الدخول');
+  controls.append(adminBtn, ordersBtn, authBtn);
+  openCartBtn.parentElement.insertBefore(controls, openCartBtn);
+
+  const modalBack = element('div', 'position:fixed;inset:0;background:#21152d88;z-index:100;display:none;place-items:center;padding:15px');
+  const modalBox = element('div', 'background:#fffafd;border-radius:24px;padding:24px;width:min(560px,100%);max-height:88vh;overflow:auto;box-shadow:0 14px 40px #5b348533;position:relative');
+  const closeBtn = element('button', 'position:absolute;top:16px;left:16px;background:#f2eaff;color:#4c2b80;width:34px;height:34px;border-radius:10px;font-size:18px;font-weight:bold', '×');
+  const modalBody = element('div', '');
+  closeBtn.onclick = () => { modalBack.style.display = 'none'; };
+  modalBox.append(closeBtn, modalBody); modalBack.appendChild(modalBox); document.body.appendChild(modalBack);
+  modalBack.addEventListener('click', e => { if (e.target === modalBack) modalBack.style.display = 'none'; });
+  function showModal(nodes) { modalBody.replaceChildren(...nodes); modalBack.style.display = 'grid'; }
+  function heading(text) { return element('h2', 'color:#4c2b80;margin:0 0 14px', text); }
+  function field(label, attrs = {}) {
+    const wrap = element('label', 'display:block;color:#604878;font-size:13px;font-weight:800;margin:10px 0 4px', label);
+    const input = element(attrs.tag || 'input', inpCss, null, attrs.attrs || {});
+    if (attrs.tag === 'textarea') input.style.minHeight = '75px';
+    wrap.appendChild(input); return { wrap, input };
+  }
+  async function checkUser() {
+    if (session?.access_token && session?.user) {
+      authBtn.textContent = 'حسابي 👤'; ordersBtn.style.display = 'inline-block';
+      try { isAdmin = await api('/rest/v1/rpc/is_admin', { method: 'POST', body: '{}' }) === true; }
+      catch (_) { isAdmin = false; }
+      adminBtn.style.display = isAdmin ? 'inline-block' : 'none';
+    } else {
+      session = null; saveSession(); isAdmin = false;
+      authBtn.textContent = 'تسجيل الدخول'; ordersBtn.style.display = 'none'; adminBtn.style.display = 'none';
+    }
+  }
+  async function loadProducts() {
+    try {
+      const dbProducts = await api('/rest/v1/products?select=*&order=created_at.desc');
+      if (Array.isArray(dbProducts)) {
+        productsData.length = 0;
+        dbProducts.forEach(p => productsData.push({ id: p.id, name: p.name, category: p.category || 'إكسسوارات', description: p.description || '', price: Number(p.price || 0), emoji: '🧶', image: p.image_url || '' }));
+        renderProducts();
+      }
+    } catch (error) { console.error('تعذر تحميل المنتجات:', error); }
+  }
+  function openAuth() {
+    if (session?.user) {
+      const info = element('p', 'color:#806f8d;line-height:1.9', 'البريد الإلكتروني: ' + (session.user.email || '') + (isAdmin ? ' — مديرة المتجر ⚙️' : ' — زبونة 🌷'));
+      const logout = element('button', 'width:100%;padding:11px;border-radius:12px;background:#ffe3e3;color:#c92a2a;font-weight:800;margin-top:10px', 'تسجيل الخروج');
+      logout.onclick = async () => {
+        try { await api('/auth/v1/logout', { method: 'POST' }); } catch (_) {}
+        session = null; saveSession(); await checkUser(); modalBack.style.display = 'none'; notify('تم تسجيل الخروج');
+      };
+      showModal([heading('حسابي الشخصي 💗'), info, logout]); return;
+    }
+    let signup = false;
+    const tabs = element('div', 'display:flex;gap:8px;margin-bottom:15px');
+    const loginTab = element('button', 'flex:1;padding:9px;border-radius:10px;background:#4c2b80;color:#fff;font-weight:700', 'تسجيل الدخول');
+    const signupTab = element('button', 'flex:1;padding:9px;border-radius:10px;background:#f2eaff;color:#4c2b80;font-weight:700', 'إنشاء حساب');
+    tabs.append(loginTab, signupTab);
+    const form = element('form', '');
+    const name = field('الاسم الكامل', { attrs: { type: 'text', placeholder: 'اسمكِ', autocomplete: 'name' } });
+    const email = field('البريد الإلكتروني', { attrs: { type: 'email', required: 'true', placeholder: 'البريد الإلكتروني', autocomplete: 'email' } });
+    const password = field('كلمة المرور', { attrs: { type: 'password', required: 'true', minlength: '6', placeholder: '6 أحرف أو أكثر', autocomplete: 'current-password' } });
+    const submit = element('button', priBtnCss, 'تسجيل الدخول', { type: 'submit' });
+    name.wrap.style.display = 'none';
+    function setMode(value) {
+      signup = value; name.wrap.style.display = signup ? 'block' : 'none';
+      submit.textContent = signup ? 'إنشاء الحساب' : 'تسجيل الدخول';
+      loginTab.style.background = signup ? '#f2eaff' : '#4c2b80'; loginTab.style.color = signup ? '#4c2b80' : '#fff';
+      signupTab.style.background = signup ? '#4c2b80' : '#f2eaff'; signupTab.style.color = signup ? '#fff' : '#4c2b80';
+    }
+    loginTab.onclick = () => setMode(false); signupTab.onclick = () => setMode(true);
+    form.onsubmit = async e => {
+      e.preventDefault(); submit.disabled = true; submit.textContent = 'جارٍ التنفيذ...';
+      try {
+        if (signup) {
+          const result = await api('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ email: email.input.value.trim(), password: password.input.value, data: { full_name: name.input.value.trim() } }) });
+          if (result.access_token) { session = result; saveSession(); await checkUser(); modalBack.style.display = 'none'; notify('تم إنشاء حسابكِ بنجاح 💗'); }
+          else { notify('تم إنشاء الحساب. إذا طُلب تأكيد البريد، افتحي رسالة التأكيد ثم سجّلي الدخول.'); setMode(false); }
+        } else {
+          const result = await api('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email: email.input.value.trim(), password: password.input.value }) });
+          if (!result.access_token) throw new Error('لم يتم إنشاء جلسة دخول.');
+          session = result; saveSession(); await checkUser(); modalBack.style.display = 'none'; notify('أهلاً بكِ في غرزة فن 💗');
+        }
+      } catch (error) { notify('تعذر إتمام العملية: ' + error.message); }
+      finally { submit.disabled = false; submit.textContent = signup ? 'إنشاء الحساب' : 'تسجيل الدخول'; }
+    };
+    form.append(name.wrap, email.wrap, password.wrap, submit);
+    showModal([heading('مرحباً بكِ في غرزة فن'), tabs, form]);
+  }
+  authBtn.onclick = openAuth;
+
+  // استبدال إجراء زر الطلب القديم حتى لا يعمل مسار واتساب غير المتصل بقاعدة البيانات.
+  const oldCheckout = $('#checkoutBtn');
+  if (oldCheckout) {
+    const checkout = oldCheckout.cloneNode(true); oldCheckout.replaceWith(checkout);
+    checkout.onclick = () => {
+      if (!cart.length) return;
+      if (!session?.user) { notify('سجّلي الدخول أولاً لإتمام الطلب 💗'); openAuth(); return; }
+      $('#cartOverlay').classList.remove('show');
+      const form = element('form', '');
+      const customerName = field('الاسم الكامل', { attrs: { required: 'true', placeholder: 'اسمكِ', value: session.user.user_metadata?.full_name || '' } });
+      const phone = field('رقم الهاتف', { attrs: { required: 'true', type: 'tel', placeholder: 'رقم للتواصل' } });
+      const address = field('عنوان التوصيل', { attrs: { required: 'true', placeholder: 'المدينة والمنطقة والعنوان' } });
+      const notes = field('ملاحظات (اختياري)', { tag: 'textarea', attrs: { placeholder: 'اللون أو المقاس أو أي تفاصيل إضافية' } });
+      const submit = element('button', priBtnCss, 'تأكيد وحفظ الطلب 💗', { type: 'submit' });
+      form.append(customerName.wrap, phone.wrap, address.wrap, notes.wrap, submit);
+      form.onsubmit = async e => {
+        e.preventDefault(); submit.disabled = true; submit.textContent = 'جارٍ حفظ الطلب...';
+        try {
+          const items = cart.map(item => ({ product_id: Number(item.id), quantity: Number(item.qty) }));
+          await api('/rest/v1/rpc/create_order', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ p_customer_name: customerName.input.value.trim(), p_phone: phone.input.value.trim(), p_address: address.input.value.trim(), p_items: items }) });
+          cart = []; localStorage.setItem('artStitchCart', '[]'); renderCart(); updateCount();
+          modalBack.style.display = 'none'; notify('تم حفظ طلبكِ بنجاح! يمكنكِ متابعة حالته من «طلباتي» 💗');
+        } catch (error) { notify('لم يتم حفظ الطلب: ' + error.message); }
+        finally { submit.disabled = false; submit.textContent = 'تأكيد وحفظ الطلب 💗'; }
+      };
+      showModal([heading('إتمام الطلب 🛍️'), element('p', 'color:#806f8d;font-size:13px', 'أدخلي بياناتكِ لإرسال الطلب وحفظه في المتجر.'), form]);
+    };
+  }
+
+  ordersBtn.onclick = async () => {
+    const title = heading('طلباتي السابقة 📦');
+    const box = element('div', ''); box.textContent = 'جارٍ تحميل الطلبات...'; showModal([title, box]);
+    try {
+      const orders = await api('/rest/v1/orders?select=*,order_items(*)&order=created_at.desc');
+      box.replaceChildren();
+      if (!orders.length) { box.textContent = 'لا توجد لديكِ طلبات سابقة بعد 🌷'; return; }
+      orders.forEach(order => {
+        const card = element('div', 'background:#fff;border:1px solid #eadcf3;border-radius:14px;padding:12px;margin-bottom:10px');
+        const date = new Date(order.created_at).toLocaleDateString('ar');
+        card.append(element('strong', 'display:block;color:#4c2b80;margin-bottom:6px', 'طلب بتاريخ ' + date + ' — ' + order.status));
+        card.append(element('div', 'font-size:13px;color:#65536f;line-height:1.9', (order.order_items || []).map(i => `${i.product_name} × ${i.quantity}`).join('، ') || 'لا توجد تفاصيل'));
+        card.append(element('div', 'font-size:12px;color:#a25491;margin-top:6px;font-weight:800', 'الإجمالي: ' + Number(order.total || 0).toFixed(2) + ' ₪'));
+        box.appendChild(card);
+      });
+    } catch (error) { box.textContent = 'تعذر تحميل الطلبات: ' + error.message; }
+  };
+
+  adminBtn.onclick = async () => {
+    if (!isAdmin) { notify('ليس لديكِ صلاحية الوصول إلى لوحة الإدارة.'); return; }
+    const title = heading('لوحة إدارة غرزة فن ⚙️');
+    const tabs = element('div', 'display:flex;gap:8px;margin-bottom:15px');
+        const ordersTab = element('button', 'flex:1;padding:9px;border-radius:10px;background:#4c2b80;color:#fff;font-weight:700', 'الطلبات الواردة');
+    const productsTab = element('button', 'flex:1;padding:9px;border-radius:10px;background:#f2eaff;color:#4c2b80;font-weight:700', 'إدارة المنتجات');
+    const fullAdminTab = element('button', 'flex:1;padding:9px;border-radius:10px;background:#4c2b80;color:#fff;font-weight:700', 'لوحة المديرة الكاملة ');
+    fullAdminTab.onclick = () => { window.location.href = 'admin.html'; };
+    const body = element('div', ''); tabs.append(ordersTab, productsTab, fullAdminTab); showModal([title, tabs, body]);
+
+    async function loadOrders() {
+      body.textContent = 'جارٍ تحميل الطلبات...';
+      try {
+        const orders = await api('/rest/v1/orders?select=*,order_items(*)&order=created_at.desc'); body.replaceChildren();
+        if (!orders.length) { body.textContent = 'لا توجد طلبات واردة حالياً.'; return; }
+        orders.forEach(order => {
+          const card = element('div', 'background:#fff;border:1px solid #eadcf3;border-radius:14px;padding:12px;margin-bottom:10px');
+          card.append(element('strong', 'display:block;color:#4c2b80', order.customer_name + ' — ' + order.phone));
+          card.append(element('div', 'font-size:13px;color:#65536f;margin:5px 0', 'العنوان: ' + (order.address || 'غير محدد')));
+          card.append(element('div', 'font-size:13px;color:#65536f;margin:5px 0', (order.order_items || []).map(i => `${i.product_name} × ${i.quantity}`).join('، ')));
+          card.append(element('div', 'font-size:12px;color:#a25491;font-weight:800;margin:5px 0', 'الإجمالي: ' + Number(order.total || 0).toFixed(2) + ' ₪'));
+          const status = element('select', inpCss);
+          ['جديد', 'قيد المراجعة', 'قيد التجهيز', 'تم الشحن', 'مكتمل', 'ملغي'].forEach(s => status.appendChild(element('option', '', s, { value: s })));
+          status.value = order.status;
+          status.onchange = async () => { try { await api('/rest/v1/orders?id=eq.' + order.id, { method: 'PATCH', body: JSON.stringify({ status: status.value }) }); notify('تم تحديث حالة الطلب'); } catch (error) { notify('تعذر تحديث الحالة: ' + error.message); } };
+          card.append(element('label', 'display:block;font-size:12px;color:#604878;font-weight:800', 'حالة الطلب'), status); body.appendChild(card);
+        });
+      } catch (error) { body.textContent = 'تعذر تحميل الطلبات: ' + error.message; }
+    }
+    async function loadProductsAdmin() {
+      body.replaceChildren();
+      const form = element('form', 'background:#f9f4ff;padding:12px;border-radius:14px;margin-bottom:15px');
+      const name = field('اسم المنتج', { attrs: { required: 'true', placeholder: 'اسم المنتج' } });
+      const price = field('السعر بالشيكل', { attrs: { required: 'true', type: 'number', min: '0', step: '0.01', placeholder: 'السعر' } });
+      const category = field('التصنيف', { attrs: { required: 'true' } });
+      ['إكسسوارات', 'حقائب', 'هدايا وديكور', 'دمى'].forEach(c => category.input.appendChild(element('option', '', c, { value: c })));
+      const image = field('رابط صورة المنتج', { attrs: { type: 'url', placeholder: 'https://...' } });
+      const description = field('وصف المنتج', { tag: 'textarea', attrs: { placeholder: 'وصف مختصر' } });
+      const save = element('button', priBtnCss, 'إضافة المنتج', { type: 'submit' });
+      form.append(name.wrap, price.wrap, category.wrap, image.wrap, description.wrap, save);
+      form.onsubmit = async e => {
+        e.preventDefault(); save.disabled = true;
+        try {
+          await api('/rest/v1/products', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ name: name.input.value.trim(), price: Number(price.input.value), category: category.input.value, image_url: image.input.value.trim() || null, description: description.input.value.trim() }) });
+          notify('تمت إضافة المنتج'); await loadProducts(); await loadProductsAdmin();
+        } catch (error) { notify('تعذرت إضافة المنتج: ' + error.message); }
+        finally { save.disabled = false; }
+      };
+      body.appendChild(form);
+      try {
+        const products = await api('/rest/v1/products?select=*&order=created_at.desc');
+        products.forEach(p => {
+          const row = element('div', 'background:#fff;border:1px solid #eadcf3;border-radius:12px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px');
+          row.appendChild(element('strong', 'font-size:13px', `${p.name} (${p.price} ₪)`));
+          const del = element('button', 'background:#ffe3e3;color:#c92a2a;padding:7px 10px;border-radius:8px;font-weight:bold', 'حذف');
+          del.onclick = async () => { if (!confirm('هل تريدين حذف هذا المنتج؟')) return; try { await api('/rest/v1/products?id=eq.' + p.id, { method: 'DELETE' }); notify('تم حذف المنتج'); await loadProducts(); await loadProductsAdmin(); } catch (error) { notify('تعذر حذف المنتج: ' + error.message); } };
+          row.appendChild(del); body.appendChild(row);
+        });
+      } catch (error) { body.append(element('p', 'color:#c92a2a', 'تعذر تحميل المنتجات: ' + error.message)); }
+    }
+    ordersTab.onclick = () => { ordersTab.style.background = '#4c2b80'; productsTab.style.background = '#f2eaff'; loadOrders(); };
+    productsTab.onclick = () => { productsTab.style.background = '#4c2b80'; ordersTab.style.background = '#f2eaff'; loadProductsAdmin(); };
+    await loadOrders();
+  };
+
+  (async () => {
+    if (session?.expires_at && Date.now() / 1000 > session.expires_at - 30) await refreshSession();
+    await checkUser(); await loadProducts();
+  })();
+})();
+
+</script>
+</body>
+</html>

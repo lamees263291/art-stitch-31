@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المديرة | غرزة فن</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+    :root{--purple:#7950c7;--deep:#4c2b80;--pink:#f29ac2;--pale:#fff0f7;--lav:#f2eaff;--ink:#30233d;--muted:#806f8d;--shadow:0 14px 40px #5b34851a}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Cairo',system-ui,-apple-system,sans-serif;color:var(--ink);background:#fffafd}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer;border:0;transition:.2s}
+    
+    header{background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid #f0e5f7;padding:14px 24px;position:sticky;top:0;z-index:20}
+    .nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--deep);font-weight:900;font-size:20px;text-decoration:none}
+    .badge{background:var(--lav);color:var(--deep);padding:4px 12px;border-radius:20px;font-size:12px}
+    .logout-btn{background:#ffe5ef;color:#c93b76;padding:8px 16px;border-radius:12px;font-weight:800;font-size:13px}
+    .logout-btn:hover{background:#f29ac2;color:#fff}
+
+    .tabs{display:flex;gap:10px;margin-bottom:25px}
+    .tab-btn{background:#fff;color:var(--deep);border:1.5px solid #eadcf3;padding:10px 22px;border-radius:16px;font-weight:800;font-size:15px}
+    .tab-btn.active{background:linear-gradient(120deg,var(--purple),#a65bb5);color:#fff;border-color:transparent;box-shadow:0 8px 20px #7950c733}
+
+    .login-wrap{min-height:85vh;display:grid;place-items:center;padding:20px}
+    .login-card{background:#fff;width:100%;max-width:420px;padding:35px;border-radius:28px;border:1px solid #f0e5f7;box-shadow:var(--shadow);text-align:center}
+    .login-card h1{color:var(--deep);margin:0 0 8px;font-size:26px}
+    .login-card p{color:var(--muted);font-size:14px;margin:0 0 24px}
+
+    .container{max-width:1180px;margin:25px auto;padding:0 20px}
+    .grid-layout{display:grid;grid-template-columns:360px 1fr;gap:25px;align-items:start}
+    @media(max-width:900px){.grid-layout{grid-template-columns:1fr}}
+
+    .card{background:#fff;padding:24px;border-radius:24px;border:1px solid #f0e5f7;box-shadow:var(--shadow)}
+    .card h2{color:var(--deep);margin:0 0 18px;font-size:19px;border-bottom:1px solid #f5ebf9;padding-bottom:12px}
+    .field{margin-bottom:14px;text-align:right}
+    .field label{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bottom:5px}
+    .field input,.field textarea,.field select{width:100%;padding:10px 14px;border:1px solid #eadcf3;border-radius:14px;background:#fffafd;outline:none}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--purple);background:#fff;box-shadow:0 0 0 3px #7950c71a}
+    .primary{width:100%;background:linear-gradient(120deg,var(--purple),#a65bb5);color:#fff;padding:12px;border-radius:14px;font-weight:800;font-size:15px;box-shadow:0 9px 20px #7950c733}
+    .primary:hover{transform:translateY(-2px)}
+    .primary:disabled{opacity:.6;cursor:not-allowed}
+
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+    .prod-item{background:#fff;border-radius:20px;border:1px solid #f0e5f4;overflow:hidden;box-shadow:0 8px 25px #5b34850d;display:flex;flex-direction:column}
+    .prod-img{height:165px;background:linear-gradient(135deg,#f1e8ff,#ffeaf3);position:relative}
+    .prod-img img{width:100%;height:100%;object-fit:cover}
+    .prod-cat{position:absolute;top:10px;right:10px;background:#fff;color:#9a4c87;padding:4px 10px;border-radius:15px;font-size:11px;font-weight:800}
+    .prod-body{padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .prod-body h3{margin:0 0 4px;font-size:15px;color:var(--deep)}
+    .prod-body p{margin:0 0 10px;font-size:12px;color:var(--muted);line-height:1.6}
+    .prod-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #f7effa;padding-top:10px}
+    .price-tag{background:#fff0f7;color:#9a3f7a;border:1px solid #f5cde2;padding:4px 9px;border-radius:10px;font-weight:900;font-size:12px}
+    .actions{display:flex;gap:5px}
+    .btn-edit{background:var(--lav);color:var(--deep);padding:5px 9px;border-radius:9px;font-size:11px;font-weight:700}
+    .btn-del{background:#ffe5ef;color:#c93b76;padding:5px 9px;border-radius:9px;font-size:11px;font-weight:700}
+
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+    th{background:var(--lav);color:var(--deep);padding:12px;font-weight:800}
+    td{padding:12px;border-bottom:1px solid #f3e8f8}
+    .status-select{padding:6px 10px;border-radius:10px;border:1px solid #dec9ee;background:#fff;font-weight:700;color:var(--deep);font-size:12px}
+/* تنسيقات قسم الإحصائيات */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:25px}
+.stat-box{background:linear-gradient(135deg,#fff,#fff5fa);border:1px solid #f0e5f7;border-radius:20px;padding:20px;box-shadow:0 8px 25px #5b34850d;text-align:center}
+.stat-box .num{font-size:28px;font-weight:900;color:var(--deep);margin:6px 0}
+.stat-box .lbl{font-size:13px;color:var(--muted);font-weight:700}
+.bar-row{margin-bottom:14px}
+.bar-head{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--deep);margin-bottom:5px}
+.bar-bg{height:10px;background:var(--lav);border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:10px;transition:.4s}
+
+    .toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--deep);color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;font-weight:700;opacity:0;transition:.3s;z-index:100}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="./غرزة فن - النسخة المصححة.html" class="brand">
+        <img src="https://kwhlvxexeirbmpmzrpbx.supabase.co/storage/v1/object/public/artstitsh/asdf1234.jpeg" alt="غرزة فن" style="width:42px;height:42px;border-radius:14px;object-fit:cover">
+<span>غرزة فن | ART STITCH</span>
+
+      </a>
+      <div id="navActions" class="hidden" style="display:flex;gap:12px;align-items:center">
+        <a href="./غرزة فن - النسخة المصححة.html" style="color:var(--purple);font-size:13px;font-weight:700;text-decoration:none">معاينة المتجر ↗</a>
+        <button class="logout-btn" id="logoutBtn">تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="loginSection" class="login-wrap">
+    <div class="login-card">
+      <h1>أهلاً بكِ يا مديرة ❤︎</h1>
+      <p>سجّلي الدخول لإدارة منتجات وطلبات متجر غرزة فن</p>
+      <form id="loginForm">
+        <div class="field">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="loginEmail" required placeholder="admin@example.com">
+        </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="primary" id="loginSubmit">دخول للوحة التحكم</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="dashboardSection" class="container hidden">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabProductsBtn" onclick="switchTab('products')">🧶 إدارة المنتجات</button>
+      <button class="tab-btn" id="tabOrdersBtn" onclick="switchTab('orders')">🛍️ الطلبات الواردة (<span id="ordersCount">0</span>)</button>
+      <button class="tab-btn" id="tabStatsBtn" onclick="switchTab('stats')">📊 الإحصائيات والتحليلات</button>
+    </div>
+
+    <div id="productsTab" class="grid-layout">
+      <div class="card">
+        <h2>إضافة منتج جديد ❀</h2>
+        <form id="addProductForm">
+          <div class="field">
+            <label>اسم المنتج</label>
+            <input type="text" id="pName" required placeholder="مثال: باقة ورود كروشيه">
+          </div>
+          <div class="field">
+            <label>التصنيف (الفئة)</label>
+            <select id="pCategory" required>
+              <option value="إكسسوارات">إكسسوارات</option>
+              <option value="حقائب">حقائب</option>
+              <option value="هدايا وديكور">هدايا وديكور</option>
+              <option value="دمى">دمى</option>
+              <option value="لوازم مدرسية">لوازم مدرسية</option>
+              <option value="ورد">ورد</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>السعر (₪)</label>
+            <input type="number" step="0.01" id="pPrice" required placeholder="مثال: 45">
+          </div>
+          <div class="field">
+            <label>وصف المنتج</label>
+            <textarea id="pDesc" rows="3" placeholder="اكتبي تفاصيل القطعة ومقاسها..."></textarea>
+          </div>
+          <div class="field">
+            <label>صورة المنتج</label>
+            <input type="file" id="pImage" accept="image/*">
+          </div>
+          <button type="submit" class="primary" id="addSubmit">إضافة المنتج للمتجر +</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f5ebf9;padding-bottom:12px;margin-bottom:18px">
+          <h2 style="border:0;margin:0;padding:0">المنتجات المعروضة (<span id="totalCount">0</span>)</h2>
+        </div>
+        <div id="productsContainer" class="products-grid">
+          <p style="color:var(--muted)">جاري تحميل المنتجات...</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="ordersTab" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f5ebf9;padding-bottom:12px;margin-bottom:18px">
+        <h2 style="border:0;margin:0;padding:0">سجل طلبات الزبائن ˚˖𓍢ִ໋🦢˚</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الطلب</th>
+              <th>اسم الزبونة</th>
+              <th>رقم الهاتف</th>
+              <th>العنوان / الملاحظات</th>
+              <th>المجموع</th>
+              <th>التاريخ</th>
+              <th>حالة الطلب</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody">
+            <tr><td colspan="7" style="text-align:center;color:var(--muted)">جاري تحميل الطلبات...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+<!-- قسم الإحصائيات والتحليلات -->
+<div id="statsTab" class="hidden">
+  <div class="stats-grid" id="kpiCards"></div>
+  <div class="grid-layout" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <h2>توزيع المنتجات حسب الأقسام 🧶</h2>
+      <div id="categoryBars"></div>
+    </div>
+    <div class="card">
+      <h2>حالات الطلبات والتسعير 🌷</h2>
+      <div id="ordersStats"></div>
+    </div>
+  </div>
+</div>
+
+  <script>
+    const SUPABASE_URL = "https://kwhlvxexeirbmpmzrpbx.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_bobxvcvtQHU4kQNSJR2XEg_jTaA1g-V";
+    const BUCKET_NAME = "artstitsh";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3500);
+    }
+
+    function switchTab(tab) {
+  document.getElementById("productsTab").classList.toggle("hidden", tab !== "products");
+  document.getElementById("ordersTab").classList.toggle("hidden", tab !== "orders");
+  document.getElementById("statsTab").classList.toggle("hidden", tab !== "stats");
+  document.getElementById("tabProductsBtn").classList.toggle("active", tab === "products");
+  document.getElementById("tabOrdersBtn").classList.toggle("active", tab === "orders");
+  document.getElementById("tabStatsBtn").classList.toggle("active", tab === "stats");
+  if (tab === "orders") loadOrders();
+  if (tab === "stats") loadAnalytics();
+}
+
+
+    async function checkSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        document.getElementById("loginSection").classList.add("hidden");
+        document.getElementById("dashboardSection").classList.remove("hidden");
+        document.getElementById("navActions").classList.remove("hidden");
+        loadProducts();
+        loadOrders();
+      } else {
+        document.getElementById("loginSection").classList.remove("hidden");
+        document.getElementById("dashboardSection").classList.add("hidden");
+        document.getElementById("navActions").classList.add("hidden");
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("loginSubmit");
+      btn.disabled = true;
+      btn.textContent = "جاري الدخول...";
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = "دخول للوحة التحكم";
+
+      if (error) {
+        showToast("خطأ في الدخول: " + error.message);
+      } else {
+        showToast("تم تسجيل الدخول بنجاح 💗");
+
+        checkSession();
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      checkSession();
+      showToast("تم تسجيل الخروج");
+    });
+
+    async function loadProducts() {
+      const container = document.getElementById("productsContainer");
+      const { data, error } = await sb.from("products").select("*").order("id", { ascending: false });
+
+      if (error) {
+        container.innerHTML = `<p style="color:red">خطأ: ${error.message}</p>`;
+        return;
+      }
+
+      document.getElementById("totalCount").textContent = data.length;
+      if (!data.length) {
+        container.innerHTML = `<p style="color:var(--muted)">لا توجد منتجات مضافة حالياً.</p>`;
+        return;
+      }
+
+      container.innerHTML = data.map(p => `
+        <div class="prod-item">
+          <div class="prod-img">
+            ${p.image_url ? `<img src="${p.image_url}" alt="${p.name}">` : `<div style="display:grid;place-items:center;height:100%;font-size:40px">🧶</div>`}
+            <span class="prod-cat">${p.category || "عام"}</span>
+          </div>
+          <div class="prod-body">
+            <div>
+              <h3>${p.name}</h3>
+              <p>${p.description || "لا يوجد وصف"}</p>
+            </div>
+            <div class="prod-footer">
+              <span class="price-tag">${p.price} ₪</span>
+              <div class="actions">
+                <button class="btn-edit" onclick="editPrice(${p.id}, ${p.price})">تعديل</button>
+                <button class="btn-del" onclick="deleteProduct(${p.id})">حذف</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("addProductForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("addSubmit");
+      btn.disabled = true;
+      btn.textContent = "جاري الحفظ...";
+
+      const name = document.getElementById("pName").value.trim();
+      const category = document.getElementById("pCategory").value;
+      const price = parseFloat(document.getElementById("pPrice").value);
+      const description = document.getElementById("pDesc").value.trim();
+      const fileInput = document.getElementById("pImage");
+      let image_url = "";
+
+      if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const ext = file.name.split('.').pop();
+        const safeFileName = `prod_${Date.now()}.${ext}`;
+
+        const { error: uploadError } = await sb.storage.from(BUCKET_NAME).upload(safeFileName, file);
+        if (uploadError) {
+          showToast("فشل رفع الصورة: " + uploadError.message);
+          btn.disabled = false;
+          btn.textContent = "إضافة المنتج للمتجر +";
+          return;
+        }
+        const { data: urlData } = sb.storage.from(BUCKET_NAME).getPublicUrl(safeFileName);
+        image_url = urlData.publicUrl;
+      }
+
+      const { error: insertError } = await sb.from("products").insert([
+        { name, category, price, description, image_url }
+      ]);
+
+      btn.disabled = false;
+      btn.textContent = "إضافة المنتج للمتجر +";
+
+      if (insertError) {
+        showToast("خطأ: " + insertError.message);
+      } else {
+        showToast("تمت إضافة المنتج بنجاح ✨");
+        document.getElementById("addProductForm").reset();
+        loadProducts();
+      }
+    });
+
+    async function editPrice(id, currentPrice) {
+      const newPrice = prompt("أدخلي السعر الجديد بالشيكل (₪):", currentPrice);
+      if (newPrice === null || newPrice.trim() === "" || isNaN(newPrice)) return;
+
+      const { error } = await sb.from("products").update({ price: parseFloat(newPrice) }).eq("id", id);
+      if (error) showToast("خطأ: " + error.message);
+      else {
+        showToast("تم تحديث السعر 💗");
+        loadProducts();
+      }
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm("هل أنتِ متأكدة من حذف هذا المنتج؟")) return;
+      const { error } = await sb.from("products").delete().eq("id", id);
+      if (error) showToast("خطأ: " + error.message);
+      else {
+        showToast("تم حذف المنتج");
+        loadProducts();
+      }
+    }
+
+    async function loadOrders() {
+      const tbody = document.getElementById("ordersBody");
+      const { data, error } = await sb.from("orders").select("*").order("id", { ascending: false });
+
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color:red">خطأ: ${error.message}</td></tr>`;
+        return;
+      }
+
+      document.getElementById("ordersCount").textContent = data.length;
+      if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted)">لا توجد طلبات واردة حتى الآن ♨</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = data.map(o => `
+        <tr>
+          <td><strong>#${o.id}</strong></td>
+          <td>${o.customer_name || "غير محدد"}</td>
+          <td>${o.phone || "-"}</td>
+          <td>${o.address || "-"}</td>
+          <td><span class="price-tag">${o.total || 0} ₪</span></td>
+          <td>${o.created_at ? new Date(o.created_at).toLocaleDateString('ar-EG') : "-"}</td>
+          <td>
+            <select class="status-select" onchange="updateOrderStatus(${o.id}, this.value)">
+              <option value="قيد المراجعة" ${o.status === "قيد المراجعة" ? "selected" : ""}>قيد المراجعة</option>
+              <option value="قيد التجهيز" ${o.status === "قيد التجهيز" ? "selected" : ""}>قيد التجهيز</option>
+              <option value="تم التسليم" ${o.status === "تم التسليم" ? "selected" : ""}>تم التسليم</option>
+              <option value="ملغي" ${o.status === "ملغي" ? "selected" : ""}>ملغي</option>
+            </select>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function updateOrderStatus(id, newStatus) {
+      const { error } = await sb.from("orders").update({ status: newStatus }).eq("id", id);
+      if (error) showToast("خطأ في تحديث الحالة: " + error.message);
+      else showToast("تم تحديث حالة الطلب ✨");
+    }
+async function loadAnalytics() {
+  const { data: prods } = await sb.from("products").select("*");
+  const { data: ords } = await sb.from("orders").select("*");
+  const products = prods || [];
+  const orders = ords || [];
+
+  // حساب المؤشرات الرئيسية
+  const validOrders = orders.filter(o => o.status !== "ملغي");
+  const totalSales = validOrders.reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
+  const avgOrder = validOrders.length ? (totalSales / validOrders.length).toFixed(1) : 0;
+  const avgPrice = products.length ? (products.reduce((s, p) => s + (parseFloat(p.price) || 0), 0) / products.length).toFixed(1) : 0;
+
+  document.getElementById("kpiCards").innerHTML = `
+    <div class="stat-box"><div class="lbl">💰 إجمالي المبيعات</div><div class="num">${totalSales} ₪</div></div>
+    <div class="stat-box"><div class="lbl">🛍️ إجمالي الطلبات</div><div class="num">${orders.length}</div></div>
+    <div class="stat-box"><div class="lbl">📈 متوسط قيمة الطلب</div><div class="num">${avgOrder} ₪</div></div>
+    <div class="stat-box"><div class="lbl">🧶 عدد المنتجات (متوسط السعر)</div><div class="num">${products.length} <small style="font-size:14px;color:var(--muted)">(${avgPrice} ₪)</small></div></div>
+  `;
+
+  // تحليل الأقسام
+  const cats = {};
+  products.forEach(p => { const c = p.category || "أخرى"; cats[c] = (cats[c] || 0) + 1; });
+  document.getElementById("categoryBars").innerHTML = Object.keys(cats).length ? Object.entries(cats).map(([name, count]) => {
+    const pct = Math.round((count / products.length) * 100);
+    return `<div class="bar-row"><div class="bar-head"><span>${name}</span><span>${count} منتجات (${pct}%)</span></div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+  }).join("") : `<p style="color:var(--muted)">لا توجد منتجات لتحليلها بعد.</p>`;
+
+  // تحليل حالات الطلبات وأعلى/أقل سعر
+  const delivered = orders.filter(o => o.status === "تم التسليم").length;
+  const pending = orders.filter(o => o.status === "قيد الانتظار" || o.status === "قيد التجهيز").length;
+  const sortedByPrice = [...products].sort((a, b) => b.price - a.price);
+  const highest = sortedByPrice[0];
+  const lowest = sortedByPrice[sortedByPrice.length - 1];
+
+  document.getElementById("ordersStats").innerHTML = `
+    <p style="margin:0 0 10px">✅ <strong>طلبات مُسلّمة:</strong> ${delivered} طلب</p>
+    <p style="margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #f5ebf9">⏳ <strong>طلبات قيد المتابعة:</strong> ${pending} طلب</p>
+    ${highest ? `<p style="margin:0 0 8px">💎 <strong>أعلى منتج سعراً:</strong> ${highest.name} (${highest.price} ₪)</p>` : ""}
+    ${lowest ? `<p style="margin:0">🌸 <strong>أقل منتج سعراً:</strong> ${lowest.name} (${lowest.price} ₪)</p>` : ""}
+  `;
+}
+
+    checkSession();
+  </script>
+</body>
+</html>
